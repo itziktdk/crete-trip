@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏖️ טיול משפחתי לכרתים — אוגוסט 2026</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--day1:#4ECDC4;--day2:#45B7D1;--day3:#F7DC6F;--day4:#BB8FCE;--day5:#E74C3C;--bg:#f0f4f8;--card:#fff;--text:#2c3e50;--radius:16px}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;direction:rtl}
+.hero{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:60px 20px 40px;text-align:center;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;bottom:-50px;left:0;right:0;height:100px;background:var(--bg);border-radius:50% 50% 0 0}
+.hero h1{font-size:2.5rem;margin-bottom:10px;text-shadow:2px 2px 4px rgba(0,0,0,.3)}
+.hero p{font-size:1.2rem;opacity:.9}
+.container{max-width:900px;margin:0 auto;padding:20px}
+#map{height:400px;border-radius:var(--radius);margin:20px 0;box-shadow:0 10px 30px rgba(0,0,0,.1);z-index:1}
+.hotel-card{background:linear-gradient(135deg,#1a1a2e,#16213e);color:#fff;border-radius:var(--radius);padding:30px;margin:20px 0;display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.hotel-card h3{font-size:1.5rem;width:100%}
+.hotel-card a{color:#4ECDC4;text-decoration:none;font-weight:bold}
+.hotel-card .info{display:flex;flex-wrap:wrap;gap:15px}
+.hotel-card .info span{background:rgba(255,255,255,.1);padding:6px 14px;border-radius:20px;font-size:.9rem}
+.day-card{background:var(--card);border-radius:var(--radius);margin:20px 0;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.08);transition:transform .2s}
+.day-card:hover{transform:translateY(-3px)}
+.day-header{padding:20px 25px;cursor:pointer;display:flex;align-items:center;gap:15px;user-select:none}
+.day-header .badge{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#fff;font-size:1.1rem;flex-shrink:0}
+.day-header h3{flex:1;font-size:1.2rem}
+.day-header .toggle{font-size:1.5rem;transition:transform .3s}
+.day-header .toggle.open{transform:rotate(180deg)}
+.day-content{padding:0 25px 25px;display:none}
+.day-content.show{display:block;animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+.activity{padding:12px 0;border-bottom:1px solid #eee;display:flex;gap:12px;align-items:flex-start}
+.activity:last-child{border:none}
+.activity .time{font-weight:bold;color:#666;min-width:60px;font-size:.85rem}
+.activity .desc{flex:1}
+.drive-badge{display:inline-block;background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:12px;font-size:.8rem;margin-top:4px}
+.tips{background:linear-gradient(135deg,#fff9c4,#fff3e0);border-radius:var(--radius);padding:30px;margin:20px 0}
+.tips h2{margin-bottom:15px}
+.tips ul{list-style:none;padding:0}
+.tips li{padding:8px 0;border-bottom:1px solid rgba(0,0,0,.05)}
+.tips li:last-child{border:none}
+.footer{text-align:center;padding:40px 20px;color:#999;font-size:.9rem}
+@media(max-width:600px){.hero h1{font-size:1.8rem}#map{height:300px}.day-header h3{font-size:1rem}}
+.leaflet-popup-content{direction:rtl;font-family:'Segoe UI',sans-serif}
+</style>
+</head>
+<body>
+<div class="hero">
+<h1>🇬🇷 טיול משפחתי לכרתים 🏖️</h1>
+<p>9-13 באוגוסט 2026 • זוג + 2 ילדים (11, 8) • 5 ימים מושלמים</p>
+</div>
+
+<div class="container">
+
+<div id="map"></div>
+
+<div class="hotel-card">
+<h3>🏨 ÓROS Luxury Beach Resort, Rethymno</h3>
+<div class="info">
+<span>📍 רתימנו, כרתים</span>
+<span>🌊 על חוף הים</span>
+<span>🏊 בריכה + ספא</span>
+<span>🍽️ מסעדות YAKU & MADAROS</span>
+<span>🚗 60 דק׳ משדה התעופה</span>
+</div>
+<p style="margin-top:15px"><a href="https://orosresort.com" target="_blank">🔗 לאתר המלון →</a></p>
+</div>
+
+<div class="day-card">
+<div class="day-header" onclick="toggleDay(this)">
+<div class="badge" style="background:var(--day1)">1</div>
+<h3>🌅 יום ראשון 9.8 — הגעה + העיר העתיקה רתימנו</h3>
+<span class="toggle">▼</span>
+</div>
+<div class="day-content">
+<div class="activity"><span class="time">בוקר</span><div class="desc">✈️ נחיתה בשדה התעופה הרקליון → איסוף רכב שכור<br><span class="drive-badge">🚗 60 דק׳ לרתימנו</span></div></div>
+<div class="activity"><span class="time">צהריים</span><div class="desc">🏖️ התארגנות במלון, בריכה וחוף — להירגע מהטיסה!</div></div>
+<div class="activity"><span class="time">ערב</span><div class="desc">🏰 טיול בסמטאות הוונציאניות של העיר העתיקה רתימנו<br>🍝 ארוחת ערב בטברנה על הנמל הוונציאני<br>🌇 שקיעה מהמבצר פורטצה</div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-header" onclick="toggleDay(this)">
+<div class="badge" style="background:var(--day2)">2</div>
+<h3>🐢 יום שני 10.8 — אגם קורנאס + חופים</h3>
+<span class="toggle">▼</span>
+</div>
+<div class="day-content">
+<div class="activity"><span class="time">בוקר</span><div class="desc">🚣 אגם קורנאס — שחייה, סירות פדלים, צבי מים!<br><span class="drive-badge">🚗 30 דק׳ מהמלון</span></div></div>
+<div class="activity"><span class="time">צהריים</span><div class="desc">🐢 כפר גאורגיופולי — גשר הצבים + ארוחת צהריים מקומית</div></div>
+<div class="activity"><span class="time">אחה״צ</span><div class="desc">🏊 חזרה למלון בריכה/חוף/ספא<br>🎢 או: פארק המים Limnoupolis (15 דק׳ נסיעה)</div></div>
+<div class="activity"><span class="time">ערב</span><div class="desc">🍣 ארוחת ערב במסעדות המלון YAKU / MADAROS</div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-header" onclick="toggleDay(this)">
+<div class="badge" style="background:var(--day3)">3</div>
+<h3>🏝️ יום שלישי 11.8 — חאניה + אלפונסי</h3>
+<span class="toggle">▼</span>
+</div>
+<div class="day-content">
+<div class="activity"><span class="time">בוקר</span><div class="desc">🏛️ חאניה — הנמל הוונציאני + המגדלור + שוק האגורה<br><span class="drive-badge">🚗 45 דק׳ מערבה מהמלון</span></div></div>
+<div class="activity"><span class="time">צהריים</span><div class="desc">🦑 ארוחת צהריים על הנמל — דגים טריים!</div></div>
+<div class="activity"><span class="time">אחה״צ</span><div class="desc">🏖️ חוף אלפונסי — חול ורוד, מים טורקיז רדודים, גן עדן לילדים!<br><span class="drive-badge">🚗 75 דק׳ מחאניה</span></div></div>
+<div class="activity"><span class="time">ערב</span><div class="desc">🌙 חזרה למלון — מנוחה מוזכרנת<br><span class="drive-badge">🚗 ~90 דק׳ חזרה</span></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-header" onclick="toggleDay(this)">
+<div class="badge" style="background:var(--day4)">4</div>
+<h3>🏛️ יום רביעי 12.8 — הרקליון + קנוסוס</h3>
+<span class="toggle">▼</span>
+</div>
+<div class="day-content">
+<div class="activity"><span class="time">בוקר</span><div class="desc">🏛️ ארמון קנוסוס — ארמון מינואי בן 4000 שנה, מבוך המינוטאור!<br><span class="drive-badge">🚗 60 דק׳ מזרחה מהמלון</span></div></div>
+<div class="activity"><span class="time">צהריים</span><div class="desc">🏺 המוזיאון הארכיאולוגי של הרקליון<br>🍕 ארוחת צהריים בעיר העתיקה</div></div>
+<div class="activity"><span class="time">אחה״צ</span><div class="desc">🦈 CretAquarium — כרישים, דגים, מדוזות — הילדים יאהבו!<br><span class="drive-badge">🚗 15 דק׳ מהרקליון</span></div></div>
+<div class="activity"><span class="time">ערב</span><div class="desc">🌅 ארוחת פרידה במלון + שקיעה אחרונה<br><span class="drive-badge">🚗 60 דק׳ חזרה למלון</span></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-header" onclick="toggleDay(this)">
+<div class="badge" style="background:var(--day5)">5</div>
+<h3>✈️ יום חמישי 13.8 — צ׳ק-אאוט + טיסה</h3>
+<span class="toggle">▼</span>
+</div>
+<div class="day-content">
+<div class="activity"><span class="time">בוקר</span><div class="desc">🥐 ארוחת בוקר אחרונה במלון<br>🧳 צ׳ק-אאוט + החזרת רכב<br><span class="drive-badge">🚗 60 דק׳ לשדה התעופה</span></div></div>
+<div class="activity"><span class="time">—</span><div class="desc">✈️ טיסה הביתה — להתראות כרתים! 🇬🇷💙</div></div>
+</div>
+</div>
+
+<div class="tips">
+<h2>💡 טיפים חשובים</h2>
+<ul>
+<li>🚗 <strong>רכב:</strong> הזמינו מראש, העדיפו ביטוח מלא. כבישי הרים צרים — סבלנות!</li>
+<li>☀️ <strong>חום:</strong> אוגוסט חם מאוד (35°+). צאו מוקדם, הימנעו מ-12:00-16:00 בשמש</li>
+<li>🧴 <strong>קרם הגנה:</strong> SPF50+, כל שעתיים. כובעים ומים תמיד!</li>
+<li>💶 <strong>מזומן:</strong> רוב המקומות מקבלים כרטיס, אבל כדאי 100€ במזומן לטברנות קטנות</li>
+<li>📱 <strong>ניווט:</strong> Google Maps עובד מצוין. הורידו מפה אופליין מראש!</li>
+<li>🏖️ <strong>חוף אלפונסי:</strong> הגיעו מוקדם (לפני 11:00) — נהיה צפוף. קחו שמשייה</li>
+<li>🎒 <strong>לקחת:</strong> נעלי מים, כפכפים, משקפת שחייה, כובעים, ספריי יתושים</li>
+<li>🍦 <strong>גלידה:</strong> נסו בוגטסה (Bougatsa) — מאפה קרם כרתי מדהים!</li>
+</ul>
+</div>
+
+</div>
+
+<div class="footer">
+<p>🏖️ נבנה באהבה לטיול המשפחתי לכרתים 2026 🇬🇷</p>
+</div>
+
+<script>
+function toggleDay(header){
+const content=header.nextElementSibling;
+const toggle=header.querySelector('.toggle');
+content.classList.toggle('show');
+toggle.classList.toggle('open');
+}
+
+// Map
+const map=L.map('map').setView([35.35,24.6],9);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+
+const locations=[
+{name:'🏨 ÓROS Resort',lat:35.366,lng:24.473,day:0,desc:'הבסיס שלנו — 4 לילות'},
+{name:'🏰 רתימנו עיר עתיקה',lat:35.369,lng:24.474,day:1,desc:'סמטאות וונציאניות + מבצר פורטצה'},
+{name:'🚣 אגם קורנאס',lat:35.332,lng:24.277,day:2,desc:'שחייה + סירות פדלים + צבים'},
+{name:'🐢 גאורגיופולי',lat:35.368,lng:24.258,day:2,desc:'גשר הצבים + ארוחה'},
+{name:'🎢 Limnoupolis',lat:35.389,lng:24.429,day:2,desc:'פארק מים — 15 דק׳'},
+{name:'⚓ חאניה',lat:35.518,lng:24.018,day:3,desc:'נמל וונציאני + מגדלור + שוק'},
+{name:'🏝️ חוף אלפונסי',lat:35.272,lng:23.541,day:3,desc:'חול ורוד + מים טורקיז רדודים'},
+{name:'🏛️ קנוסוס',lat:35.298,lng:25.163,day:4,desc:'ארמון מינואי בן 4000 שנה'},
+{name:'🏺 הרקליון',lat:35.339,lng:25.133,day:4,desc:'מוזיאון + עיר עתיקה'},
+{name:'🦈 CretAquarium',lat:35.332,lng:25.282,day:4,desc:'אקווריום — כרישים ודגים'},
+{name:'✈️ שדה תעופה הרקליון',lat:35.340,lng:25.180,day:5,desc:'נחיתה + המראה'}
+];
+
+const colors=['#333','#4ECDC4','#45B7D1','#F7DC6F','#BB8FCE','#E74C3C'];
+
+locations.forEach(loc=>{
+const marker=L.circleMarker([loc.lat,loc.lng],{radius:10,fillColor:colors[loc.day],color:'#fff',weight:2,fillOpacity:.9}).addTo(map);
+marker.bindPopup(`<strong>${loc.name}</strong><br>${loc.desc}<br><small>יום ${loc.day||'—'}</small>`);
+});
+
+// Route lines
+const routes=[
+[[35.340,25.180],[35.366,24.473]], // airport to hotel
+[[35.366,24.473],[35.332,24.277],[35.368,24.258]], // day2
+[[35.366,24.473],[35.518,24.018],[35.272,23.541]], // day3
+[[35.366,24.473],[35.298,25.163],[35.339,25.133],[35.332,25.282]], // day4
+];
+const routeColors=['#4ECDC4','#45B7D1','#F7DC6F','#BB8FCE'];
+routes.forEach((r,i)=>{
+L.polyline(r,{color:routeColors[i],weight:3,opacity:.7,dashArray:'8,8'}).addTo(map);
+});
+
+// Open first day by default
+document.querySelector('.day-header').click();
+</script>
+</body>
+</html>
