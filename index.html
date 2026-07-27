@@ -130,8 +130,10 @@ body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--t
 <span class="toggle">▼</span>
 </div>
 <div class="day-content">
-<div class="activity"><span class="time">בוקר</span><div class="desc">🥐 ארוחת בוקר אחרונה במלון<br>🧳 צ׳ק-אאוט + החזרת רכב<br><span class="drive-badge">🚗 60 דק׳ לשדה התעופה</span></div></div>
-<div class="activity"><span class="time">—</span><div class="desc">✈️ טיסה הביתה — להתראות כרתים! 🇬🇷💙</div></div>
+<div class="activity"><span class="time">בוקר</span><div class="desc">🥐 ארוחת בוקר אחרונה במלון<br>🧳 צ׳ק-אאוט — מזוודות ברכב</div></div>
+<div class="activity"><span class="time">10:00-15:00</span><div class="desc">💦 <strong>Acqua Plus Water Park</strong> — פארק המים הכי גדול בכרתים!<br>🌊 מגלשות אקסטרים: Tsunami, Kamikaze, Black Holes, Spacebowl<br>👧 אזור ילדים: Funny Island, Kids Ninja Course, Kids Tower<br>🏊 בריכה אולימפית + Lazy River + הידרומסאז׳<br>🚿 מתקלחים ומתלבשים בפארק לקראת הטיסה<br><span class="drive-badge">🚗 25 דק׳ מהרקליון | acquaplus.gr</span></div></div>
+<div class="activity"><span class="time">אחה״צ</span><div class="desc">🚗 נסיעה לשדה התעופה הרקליון + החזרת רכב<br><span class="drive-badge">🚗 25 דק׳ מהפארק</span></div></div>
+<div class="activity"><span class="time">ערב</span><div class="desc">✈️ טיסה הביתה — להתראות כרתים! 🇬🇷💙</div></div>
 </div>
 </div>
 
@@ -178,6 +180,7 @@ const locations=[
 {name:'🏛️ קנוסוס',lat:35.298,lng:25.163,day:4,desc:'ארמון מינואי בן 4000 שנה'},
 {name:'🏺 הרקליון',lat:35.339,lng:25.133,day:4,desc:'מוזיאון + עיר עתיקה'},
 {name:'🦈 CretAquarium',lat:35.332,lng:25.282,day:4,desc:'אקווריום — כרישים ודגים'},
+{name:'💦 Acqua Plus Water Park',lat:35.317,lng:25.377,day:5,desc:'פארק מים — מגלשות + אזור ילדים + מקלחות'},
 {name:'✈️ שדה תעופה הרקליון',lat:35.340,lng:25.180,day:5,desc:'נחיתה + המראה'}
 ];
 
@@ -194,8 +197,9 @@ const routes=[
 [[35.366,24.473],[35.332,24.277],[35.368,24.258]], // day2
 [[35.366,24.473],[35.518,24.018],[35.272,23.541]], // day3
 [[35.366,24.473],[35.298,25.163],[35.339,25.133],[35.332,25.282]], // day4
+[[35.366,24.473],[35.317,25.377],[35.340,25.180]], // day5 hotel→aquaplus→airport
 ];
-const routeColors=['#4ECDC4','#45B7D1','#F7DC6F','#BB8FCE'];
+const routeColors=['#4ECDC4','#45B7D1','#F7DC6F','#BB8FCE','#E74C3C'];
 routes.forEach((r,i)=>{
 L.polyline(r,{color:routeColors[i],weight:3,opacity:.7,dashArray:'8,8'}).addTo(map);
 });
